@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examples</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        body{
+            background-image: url("{{ url_for('static', filename='img/image1.jpg') }}");
+            background-size: cover;
+        }
+        body{
+            height: 150vh;
+        }
+        h1 {
+            text-align: center;
+            background: #401448;
+            padding: 15px 10px;
+            color: white;
+            border-radius: 10px;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #8D363C;
+            color: white;
+            border-radius: 10px;
+        }
+
+        a:hover {
+            background-color: #BF4D35;
+
+        }
+
+        ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+
+        }
+        ul li{
+            margin-bottom: 10px;
+            margin-left: 10px;
+        }
+        h2{
+            margin-bottom: 0px;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Examples</h1>
+        <div style="display: flex;">
+    <div style="width: 20px ;height: 20px; background-color: red; border-radius: 100%; margin-top: 20px;"></div>
+           <h2>            Negative
+        </h2>
+    <div style="width: 20px ;height: 20px; background-color: #401448; border-radius: 100%; margin-top: 20px; margin-left: 10px;"></div>
+            
+            <h2 >Postive</h2>
+            
+        </div>
+        
+        <ul>
+            {% for example in examples %}
+
+            <li style="
+            background-color: {% if example.analysis == 'Negative' %}red{% else %}#401448{% endif %};
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        ">
+                {{ example.keyword }}
+            </li>
+
+            {% endfor %}
+        </ul>
+        
+        <a href="/" style="color: #ffffff; text-decoration: none; ">Analyze Another Text</a>
+     
+    </div>
+
+
+</body>
+
+</html>

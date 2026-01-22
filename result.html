@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='img/image1.jpg') }}");
+            background-size: cover;
+        }
+        h1 {
+            text-align: center;
+            background: #401448;
+            padding: 15px 10px;
+            color: white;
+            border-radius: 10px;
+        }
+
+        a {
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #8D363C;
+            color: white;
+            border-radius: 10px;
+        }
+
+        a:hover {
+            background-color: #BF4D35;
+        }
+
+        /* Styling and animation for emojis */
+        .emoji {
+            font-size: 60px;
+            display: inline-block;
+            animation: bounce 1s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-10px) scale(1.1);
+            }
+        }
+
+        /* Different colors based on sentiment */
+        .positive {
+            color: #00C851; /* Green */
+        }
+        .neutral {
+            color: #FFBB33; /* Yellow */
+        }
+        .negative {
+            color: #ff4444; /* Red */
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Analysis Result</h1>
+        <p><strong>Text:</strong> {{ text }}</p>
+        <p style="margin-bottom: 30px;"><strong>Sentiment:</strong> {{ analysis }}</p>
+        
+        <!-- Display emojis based on sentiment -->
+        {% if analysis == 'Positive' %}
+            <div class="emoji positive">&#128514;</div> <!-- Happy Emoji -->
+        {% elif analysis == 'Neutral' %}
+            <div class="emoji neutral">&#128528;</div> <!-- Neutral Emoji -->
+        {% elif analysis == 'Negative' %}
+            <div class="emoji negative">&#128549;</div> <!-- Sad Emoji -->
+        {% endif %}
+        
+        <a href="/" style="float: right;">Analyze Another Text</a>
+    </div>
+</body>
+</html>
